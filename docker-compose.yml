@@ -1,12 +1,15 @@
-
 services:
-
   web:
     build: .
-    command: python Sena/manage.py runserver 0.0.0.0:8000
-    volumes:
-      - .:/app
+    image: porras-asadero:1.0
+    container_name: porras-asadero
+    restart: unless-stopped
     ports:
       - "8000:8000"
-    environment:
-      - DEBUG=1
+    env_file:
+      - .env
+    volumes:
+      - media_data:/app/media
+
+volumes:
+  media_data:
